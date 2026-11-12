@@ -162,15 +162,15 @@ public class SpecialAttackTimersPlugin extends Plugin
 	private static final int DEATH_CHARGE_RESTORE = 150;
 
 	/**
-	 * Region ID of the Ezekiel boss room, where correctly performing the sword dodge mechanic restores 3% spec.
+	 * Region ID of the Ezekiel boss room, where correctly performing the sword dodge mechanic restores 5% spec.
 	 * These restores must not reset the regen timer.
 	 */
 	private static final int EZEKIEL_REGION_ID = 16214;
 
 	/**
-	 * Spec energy restored by a correctly performed Ezekiel sword dodge (3% = 30 internal units).
+	 * Spec energy restored by a correctly performed Ezekiel sword dodge (5% = 50 internal units).
 	 */
-	private static final int EZEKIEL_SWORD_DODGE_RESTORE = 30;
+	private static final int EZEKIEL_SWORD_DODGE_RESTORE = 50;
 
 	/**
 	 * Surge potion cooldown duration in ticks (5 minutes = 300 seconds = 500 ticks).
@@ -1030,8 +1030,8 @@ public class SpecialAttackTimersPlugin extends Plugin
 				&& actualIncrease > expectedSpecRestoreAmount
 				&& actualIncrease <= maxPossibleIncrease;
 
-			// A 3% restore from a correctly performed Ezekiel sword dodge is not natural regen.
-			// If natural regen lands on the same tick, the increase is 130 and the timer still resets.
+			// A 5% restore from a correctly performed Ezekiel sword dodge is not natural regen.
+			// If natural regen lands on the same tick, the increase is 150 and the timer still resets.
 			boolean ezekielSwordDodgeRestore = actualIncrease == EZEKIEL_SWORD_DODGE_RESTORE
 				&& getTemplateRegionId() == EZEKIEL_REGION_ID;
 
